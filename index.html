@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f5f7">
+  <meta name="description" content="SPORT TRACKER — дневник питания, тренировок и прогресса">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>SPORT TRACKER</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">S</div>
+    <div><div class="brand">SPORT TRACKER</div><div class="subbrand">ТВОЙ ДНЕВНИК АКТИВНОСТИ</div></div>
+    <button class="icon-btn" id="installBtn" title="Установить приложение" hidden>＋</button>
+  </header>
+
+  <main>
+    <section class="view active" id="homeView">
+      <div class="welcome"><div><p class="eyebrow" id="todayLabel">МОЙ ДЕНЬ</p><h1>Привет! 👋</h1><p class="muted">Маленькие шаги складываются в прогресс.</p></div><div class="avatar">💪</div></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon">🥗</span><strong id="mealCount">0</strong><span>приёмов пищи</span></article>
+        <article class="stat-card"><span class="stat-icon">🏋️</span><strong id="workoutCount">0</strong><span>упражнений</span></article>
+        <article class="stat-card"><span class="stat-icon">💧</span><strong id="waterTotal">0 мл</strong><span>воды сегодня</span></article>
+        <article class="stat-card"><span class="stat-icon">🌙</span><strong id="sleepTotal">—</strong><span>сон</span></article>
+      </div>
+      <section class="panel">
+        <div class="panel-head"><div><p class="eyebrow">ЕЖЕДНЕВНАЯ ПРИВЫЧКА</p><h2>Вода</h2></div><span class="pill">Пей регулярно</span></div>
+        <div class="water-line"><strong id="waterBig">0 мл</strong><span class="muted">Добавляй выпитую воду</span></div>
+        <div class="button-row"><button class="btn primary" data-water="250">＋ 250 мл</button><button class="btn soft" data-water="500">＋ 500 мл</button><button class="btn outline" id="resetWater">Сбросить</button></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><p class="eyebrow">СЕГОДНЯ</p><h2>Мои отметки</h2></div><span class="pill" id="habitProgress">0 / 4</span></div>
+        <div class="habits" id="habits"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><p class="eyebrow">БЫСТРЫЙ ДОСТУП</p><h2>Что добавим?</h2></div></div>
+        <div class="quick-grid">
+          <button class="quick" data-go="foodView"><span>🥑</span><b>Еду</b><small>Записать приём пищи</small></button>
+          <button class="quick" data-go="trainingView"><span>🏋️</span><b>Тренировку</b><small>Добавить упражнение</small></button>
+          <button class="quick" data-go="progressView"><span>📈</span><b>Прогресс</b><small>Посмотреть историю</small></button>
+        </div>
+      </section>
+    </section>
+
+    <section class="view" id="foodView">
+      <div class="page-title"><p class="eyebrow">ПИТАНИЕ</p><h1>Дневник еды 🥗</h1><p class="muted">Следи за разнообразием и регулярностью питания.</p></div>
+      <section class="panel">
+        <h2>Добавить приём пищи</h2>
+        <form id="foodForm" class="form">
+          <label>Приём пищи<select id="mealType"><option>Завтрак</option><option>Обед</option><option>Ужин</option><option>Перекус</option></select></label>
+          <label>Что ел(а)?<input id="foodName" required maxlength="100" placeholder="Например: гречка, курица и овощи"></label>
+          <label>Фото блюда <span class="muted">(необязательно)</span><input id="foodPhoto" type="file" accept="image/*" capture="environment"></label>
+          <img id="photoPreview" class="photo-preview" alt="Предпросмотр фото" hidden>
+          <button class="btn primary full" type="submit">Сохранить приём пищи</button>
+        </form>
+        <p class="note">Фото сохраняется в дневнике. Автоматическое распознавание ингредиентов и точный расчёт калорий требуют отдельного ИИ-сервиса; приложение не будет придумывать цифры по фотографии.</p>
+      </section>
+      <section class="panel"><div class="panel-head"><h2>Записи за сегодня</h2><span class="pill" id="foodTotal">0 записей</span></div><div id="foodList" class="entry-list empty">Пока записей нет.</div></section>
+    </section>
+
+    <section class="view" id="trainingView">
+      <div class="page-title"><p class="eyebrow">ТРЕНИРОВКИ</p><h1>Моя тренировка 🏋️</h1><p class="muted">Записывай упражнения и отмечай свой прогресс.</p></div>
+      <section class="panel">
+        <h2>Добавить упражнение</h2>
+        <form id="exerciseForm" class="form">
+          <label>Название<input id="exerciseName" required maxlength="80" placeholder="Например: подтягивания"></label>
+          <div class="two-col">
+            <label>Подходы<input id="exerciseSets" type="number" min="1" max="20" value="3" required></label>
+            <label>Повторения<input id="exerciseReps" type="number" min="1" max="100" value="8" required></label>
+          </div>
+          <label>Дополнительная заметка<input id="exerciseNote" maxlength="100" placeholder="Например: с резинкой / техника"></label>
+          <button class="btn primary full" type="submit">＋ Добавить упражнение</button>
+        </form>
+      </section>
+      <section class="panel"><div class="panel-head"><h2>Сегодня</h2><span class="pill" id="exerciseTotal">0 упражнений</span></div><div id="exerciseList" class="entry-list empty">Пока упражнений нет.</div><button class="btn outline full" id="finishWorkout">Завершить тренировку</button></section>
+      <section class="panel"><h2>Подсказка</h2><p class="muted">Записывай повторения с хорошей техникой. Отдыхай между подходами и не тренируйся через боль.</p></section>
+    </section>
+
+    <section class="view" id="progressView">
+      <div class="page-title"><p class="eyebrow">ИСТОРИЯ</p><h1>Мой прогресс 📈</h1><p class="muted">Смотри на регулярность и личные достижения.</p></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon">📅</span><strong id="daysActive">0</strong><span>активных дней</span></article>
+        <article class="stat-card"><span class="stat-icon">🏆</span><strong id="sessionsTotal">0</strong><span>тренировок завершено</span></article>
+      </div>
+      <section class="panel"><h2>Последние дни</h2><div id="historyList" class="entry-list empty">История появится после первых записей.</div></section>
+      <section class="panel"><h2>Мои заметки</h2><textarea id="progressNote" rows="4" placeholder="Например: научился делать больше подтягиваний..."></textarea><button class="btn primary full" id="saveNote">Сохранить заметку</button><p class="muted" id="noteStatus"></p></section>
+    </section>
+
+    <section class="view" id="settingsView">
+      <div class="page-title"><p class="eyebrow">ПРИЛОЖЕНИЕ</p><h1>Настройки ⚙️</h1></div>
+      <section class="panel"><h2>Данные</h2><p class="muted">Записи хранятся на этом устройстве в браузере приложения.</p><button class="btn outline full" id="exportData">Экспортировать мои данные</button><label class="btn soft full import-label">Импортировать данные<input id="importData" type="file" accept="application/json"></label><button class="btn danger full" id="clearData">Удалить все данные</button></section>
+      <section class="panel"><h2>О SPORT TRACKER</h2><p class="muted">Версия 1.0 · Белая и серая тема</p><p class="note">Приложение — дневник активности, а не медицинский инструмент. Для подростков важны достаточное питание, сон, восстановление и удовольствие от спорта. Здесь нет целей по похудению или жёстких лимитов калорий.</p></section>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-view="homeView"><span>⌂</span>Главная</button>
+    <button class="nav-item" data-view="foodView"><span>🥗</span>Питание</button>
+    <button class="nav-item" data-view="trainingView"><span>🏋️</span>Тренировки</button>
+    <button class="nav-item" data-view="progressView"><span>↗</span>Прогресс</button>
+    <button class="nav-item" data-view="settingsView"><span>⚙</span>Ещё</button>
+  </nav>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
